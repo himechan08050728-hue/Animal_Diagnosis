@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>アニマル診断 | 5アニマル</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <div class="logo">
+        🐾 アニマル診断
+    </div>
+
+    <div class="header-sub">
+        あなたの5アニマルを診断
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- =========================
+         Hero
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-emoji">
+            🐾
+        </div>
+
+        <p class="small-title">
+            FIVE ANIMALS PERSONALITY
+        </p>
+
+        <h1>
+            あなたの<br>
+            <span>5アニマル</span>を<br>
+            診断しよう！
+        </h1>
+
+        <p class="hero-text">
+            生年月日と性別から<br>
+            あなたの5つのアニマルを診断します♡
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         Error
+    ========================== -->
+
+    {% if error %}
+
+    <div class="error-box">
+        ⚠️ {{ error }}
+    </div>
+
+    {% endif %}
+
+
+    <!-- =========================
+         1人用診断
+    ========================== -->
+
+    <section class="card diagnosis-card">
+
+        <div class="section-icon pink">
+            🐾
+        </div>
+
+
+        <h2>
+            5アニマル診断
+        </h2>
+
+
+        <p class="section-description">
+
+            生年月日と性別を入力するだけで、<br>
+            あなたの5つのアニマルを診断します。
+
+        </p>
+
+
+        <form action="/diagnosis"
+              method="POST">
+
+
+            <!-- =========================
+                 Birthday
+            ========================== -->
+
+            <div class="form-group">
+
+                <label for="birthday">
+                    🎂 生年月日
+                </label>
+
+
+                <input
+                    type="date"
+                    id="birthday"
+                    name="birthday"
+                    min="1926-01-01"
+                    max="{{ current_year }}-12-31"
+                    required
+                >
+
+
+                <small>
+                    1926年〜{{ current_year }}年まで入力できます
+                </small>
+
+            </div>
+
+
+            <!-- =========================
+                 Gender
+            ========================== -->
+
+            <div class="form-group">
+
+                <label>
+                    👤 性別
+                </label>
+
+
+                <div class="choice-grid">
+
+
+                    <label class="choice">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="女性"
+                            required
+                        >
+
+                        <span>
+                            👧 女性
+                        </span>
+
+                    </label>
+
+
+                    <label class="choice">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="男性"
+                        >
+
+                        <span>
+                            👦 男性
+                        </span>
+
+                    </label>
+
+
+                    <label class="choice">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="その他"
+                        >
+
+                        <span>
+                            🌈 その他
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 5アニマル説明
+            ========================== -->
+
+            <div class="five-animal-explanation">
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        🌟
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            本質
+                        </strong>
+
+                        <p>
+                            あなたの基本的な性格を表します。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        👀
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            表面
+                        </strong>
+
+                        <p>
+                            人から見られやすいあなたの特徴です。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        💭
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            希望
+                        </strong>
+
+                        <p>
+                            心の中で憧れている性質です。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            意思決定
+                        </strong>
+
+                        <p>
+                            何かを決めるときに出やすい性質です。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            隠れ
+                        </strong>
+
+                        <p>
+                            ピンチや困ったときに出やすい性質です。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =========================
+                 Button
+            ========================== -->
+
+            <button
+                type="submit"
+                class="main-button">
+
+                🐾 5アニマルを診断する！
+
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================
+         相性診断
+    ========================== -->
+
+    <section class="card diagnosis-card">
+
+
+        <div class="section-icon purple">
+            💕
+        </div>
+
+
+        <h2>
+            2人の相性診断
+        </h2>
+
+
+        <p class="section-description">
+
+            2人の生年月日と性別を入力すると、<br>
+            5アニマルから相性を診断します♡
+
+        </p>
+
+
+        <!-- =========================
+             Compatibility Form
+        ========================== -->
+
+        <form action="/compatibility"
+              method="POST">
+
+
+            <!-- =========================
+                 あなた
+            ========================== -->
+
+            <div class="compatibility-person">
+
+                <h3>
+                    💗 あなた
+                </h3>
+
+
+                <!-- Birthday -->
+
+                <div class="form-group">
+
+                    <label for="birthday1">
+                        🎂 生年月日
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="birthday1"
+                        name="birthday1"
+                        min="1926-01-01"
+                        max="{{ current_year }}-12-31"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="form-group">
+
+                    <label>
+                        👤 性別
+                    </label>
+
+
+                    <div class="choice-grid">
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender1"
+                                value="女性"
+                                required
+                            >
+
+                            <span>
+                                👧 女性
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender1"
+                                value="男性"
+                            >
+
+                            <span>
+                                👦 男性
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender1"
+                                value="その他"
+                            >
+
+                            <span>
+                                🌈 その他
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 Heart
+            ========================== -->
+
+            <div class="heart">
+                💕
+            </div>
+
+
+            <!-- =========================
+                 相手
+            ========================== -->
+
+            <div class="compatibility-person">
+
+                <h3>
+                    💜 相手
+                </h3>
+
+
+                <!-- Birthday -->
+
+                <div class="form-group">
+
+                    <label for="birthday2">
+                        🎂 生年月日
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="birthday2"
+                        name="birthday2"
+                        min="1926-01-01"
+                        max="{{ current_year }}-12-31"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Gender -->
+
+                <div class="form-group">
+
+                    <label>
+                        👤 性別
+                    </label>
+
+
+                    <div class="choice-grid">
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender2"
+                                value="女性"
+                                required
+                            >
+
+                            <span>
+                                👧 女性
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender2"
+                                value="男性"
+                            >
+
+                            <span>
+                                👦 男性
+                            </span>
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input
+                                type="radio"
+                                name="gender2"
+                                value="その他"
+                            >
+
+                            <span>
+                                🌈 その他
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 Compatibility Explanation
+            ========================== -->
+
+            <div class="five-animal-explanation">
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        💕
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            2人の本質
+                        </strong>
+
+                        <p>
+                            基本的な性格や価値観の相性を見ます。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        👀
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            表面
+                        </strong>
+
+                        <p>
+                            普段の印象や接し方の相性を見ます。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        💡
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            意思決定
+                        </strong>
+
+                        <p>
+                            一緒に決断するときの相性を見ます。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="explanation-item">
+
+                    <div class="explanation-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            隠れ
+                        </strong>
+
+                        <p>
+                            困ったときの2人の反応を見ます。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =========================
+                 Button
+            ========================== -->
+
+            <button
+                type="submit"
+                class="main-button purple-button">
+
+                💕 2人の相性を診断する！
+
+            </button>
+
+
+        </form>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     Footer
+========================== -->
+
+<footer>
+
+    <p>
+        🐾 アニマル診断
+    </p>
+
+    <small>
+        あなたと大切な人の個性を
+        5アニマルから楽しく分析♡
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>

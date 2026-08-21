@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>相性診断結果 | アニマル診断</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="logo">
+        🐾 アニマル診断
+    </div>
+
+    <div class="header-sub">
+        2人の相性診断
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- =========================
+         Hero
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-emoji">
+            💕
+        </div>
+
+        <p class="small-title">
+            ANIMAL COMPATIBILITY
+        </p>
+
+        <h1>
+            2人の<br>
+            <span>アニマル相性</span>
+        </h1>
+
+        <p class="hero-text">
+            2人の5アニマルから<br>
+            相性をチェックしました♡
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         Score
+    ========================== -->
+
+    <section class="card compatibility-score">
+
+        <div class="section-icon purple">
+            💕
+        </div>
+
+        <h2>
+            相性度
+        </h2>
+
+        <div class="score">
+
+            {{ score }}
+
+            <span>%</span>
+
+        </div>
+
+        <p class="score-message">
+            {{ compatibility_message }}
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         Person 1
+    ========================== -->
+
+    <section class="card">
+
+        <div class="person-result">
+
+            <div class="person-title">
+                💗 あなた
+            </div>
+
+            <p class="person-info">
+                {{ birthday1 }}・{{ gender1 }}
+            </p>
+
+
+            <div class="compatibility-animal">
+
+                <div class="big-animal">
+                    {{ result1["character"]["emoji"] }}
+                </div>
+
+                <div>
+
+                    <span>
+                        本質
+                    </span>
+
+                    <h2>
+                        {{ result1["five"]["本質"]["animal"] }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="mini-five">
+
+                {% for position, item in result1["five"].items() %}
+
+                <div class="mini-animal">
+
+                    <span>
+                        {{ position }}
+                    </span>
+
+                    <strong>
+                        {{ item["data"]["emoji"] }}
+                        {{ item["animal"] }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         Heart
+    ========================== -->
+
+    <div class="heart big-heart">
+        💕
+    </div>
+
+
+
+    <!-- =========================
+         Person 2
+    ========================== -->
+
+    <section class="card">
+
+        <div class="person-result">
+
+            <div class="person-title">
+                💜 相手
+            </div>
+
+            <p class="person-info">
+                {{ birthday2 }}・{{ gender2 }}
+            </p>
+
+
+            <div class="compatibility-animal">
+
+                <div class="big-animal">
+                    {{ result2["character"]["emoji"] }}
+                </div>
+
+                <div>
+
+                    <span>
+                        本質
+                    </span>
+
+                    <h2>
+                        {{ result2["five"]["本質"]["animal"] }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="mini-five">
+
+                {% for position, item in result2["five"].items() %}
+
+                <div class="mini-animal">
+
+                    <span>
+                        {{ position }}
+                    </span>
+
+                    <strong>
+                        {{ item["data"]["emoji"] }}
+                        {{ item["animal"] }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         Compatibility Details
+    ========================== -->
+
+    <section class="card">
+
+        <div class="section-icon pink">
+            💕
+        </div>
+
+        <h2>
+            5アニマル相性
+        </h2>
+
+        <p class="section-description">
+            それぞれの性質ごとの相性
+        </p>
+
+
+        <div class="compatibility-details">
+
+            {% for detail in compatibility_details %}
+
+            <div class="analysis-box">
+
+                <h3>
+                    {{ detail["position"] }}
+                </h3>
+
+                <div class="compatibility-pair">
+
+                    <div>
+                        <span>
+                            あなた
+                        </span>
+
+                        <strong>
+                            {{ detail["animal1"] }}
+                        </strong>
+                    </div>
+
+
+                    <div class="pair-heart">
+                        💕
+                    </div>
+
+
+                    <div>
+                        <span>
+                            相手
+                        </span>
+
+                        <strong>
+                            {{ detail["animal2"] }}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-score">
+
+                    相性
+
+                    <strong>
+                        {{ detail["score"] }}%
+                    </strong>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         Detailed Analysis
+    ========================== -->
+
+    <section class="card">
+
+        <div class="section-icon pink">
+            ✨
+        </div>
+
+        <h2>
+            2人の相性分析
+        </h2>
+
+        <p class="section-description">
+            5アニマルから見る<br>
+            2人の関係性
+        </p>
+
+
+        <!-- Basic -->
+
+        <div class="analysis-box">
+
+            <h3>
+                🌟 基本的な相性
+            </h3>
+
+            <p>
+                {{ analysis["basic"] }}
+            </p>
+
+        </div>
+
+
+        <!-- Surface -->
+
+        <div class="analysis-box">
+
+            <h3>
+                👀 表面に出やすい性格
+            </h3>
+
+            <p>
+                {{ analysis["surface"] }}
+            </p>
+
+        </div>
+
+
+        <!-- Decision -->
+
+        <div class="analysis-box">
+
+            <h3>
+                💡 決断するときの相性
+            </h3>
+
+            <p>
+                {{ analysis["decision"] }}
+            </p>
+
+        </div>
+
+
+        <!-- Hope -->
+
+        <div class="analysis-box">
+
+            <h3>
+                💭 心の中で求めるもの
+            </h3>
+
+            <p>
+                {{ analysis["hope"] }}
+            </p>
+
+        </div>
+
+
+        <!-- Hidden -->
+
+        <div class="analysis-box">
+
+            <h3>
+                🐾 ピンチのときの相性
+            </h3>
+
+            <p>
+                {{ analysis["hidden"] }}
+            </p>
+
+        </div>
+
+
+        <!-- Advice -->
+
+        <div class="analysis-box">
+
+            <h3>
+                💕 関係を深めるポイント
+            </h3>
+
+            <p>
+                相手の考え方が自分と違っていても、
+                まずは「そういう考え方もある」と
+                受け止めることが大切です。
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         Back
+    ========================== -->
+
+    <section class="result-actions">
+
+        <a href="/"
+           class="main-button purple-button">
+
+            💕 もう一度相性診断する
+
+        </a>
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+    <p>
+        🐾 アニマル診断
+    </p>
+
+    <small>
+        2人の個性をアニマルから楽しく分析♡
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>

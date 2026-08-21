@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>診断結果 | アニマル診断</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="logo">
+        🐾 アニマル診断
+    </div>
+
+    <div class="header-sub">
+        診断結果
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+
+    <!-- =========================
+         Result Hero
+    ========================== -->
+
+    <section class="hero result-hero">
+
+        <div class="hero-emoji">
+            🎉
+        </div>
+
+        <p class="small-title">
+            YOUR FIVE ANIMALS
+        </p>
+
+        <h1>
+            あなたの<br>
+            <span>5アニマル</span>はこちら！
+        </h1>
+
+        <p class="hero-text">
+
+            {{ birthday }}・{{ gender }}<br>
+
+            5つの視点からあなたの個性を分析しました♡
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         Five Animals
+    ========================== -->
+
+    <section class="card">
+
+        <div class="section-icon pink">
+            🐾
+        </div>
+
+
+        <h2>
+            あなたの5アニマル
+        </h2>
+
+
+        <p class="section-description">
+
+            それぞれのアニマルが<br>
+            あなたの違った一面を表しています。
+
+        </p>
+
+
+
+        <!-- 本質 -->
+
+        <div class="animal-result">
+
+            <div class="animal-position">
+                🌟 本質
+            </div>
+
+
+            <div class="animal-main">
+
+                <div class="animal-emoji">
+                    {{ five_animals["本質"]["data"]["emoji"] }}
+                </div>
+
+
+                <div class="animal-name">
+
+                    <h3>
+                        {{ five_animals["本質"]["animal"] }}
+                    </h3>
+
+                    <span>
+                        基本的な性格
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="animal-description">
+
+                {{ five_animals["本質"]["data"]["analysis"] }}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- 表面 -->
+
+        <div class="animal-result">
+
+            <div class="animal-position">
+                👀 表面
+            </div>
+
+
+            <div class="animal-main">
+
+                <div class="animal-emoji">
+                    {{ five_animals["表面"]["data"]["emoji"] }}
+                </div>
+
+
+                <div class="animal-name">
+
+                    <h3>
+                        {{ five_animals["表面"]["animal"] }}
+                    </h3>
+
+                    <span>
+                        人から見られやすいあなた
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="animal-description">
+
+                {{ five_animals["表面"]["data"]["analysis"] }}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- 希望 -->
+
+        <div class="animal-result">
+
+            <div class="animal-position">
+                💭 希望
+            </div>
+
+
+            <div class="animal-main">
+
+                <div class="animal-emoji">
+                    {{ five_animals["希望"]["data"]["emoji"] }}
+                </div>
+
+
+                <div class="animal-name">
+
+                    <h3>
+                        {{ five_animals["希望"]["animal"] }}
+                    </h3>
+
+                    <span>
+                        心の中で憧れている性質
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="animal-description">
+
+                {{ five_animals["希望"]["data"]["analysis"] }}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- 意思決定 -->
+
+        <div class="animal-result">
+
+            <div class="animal-position">
+                💡 意思決定
+            </div>
+
+
+            <div class="animal-main">
+
+                <div class="animal-emoji">
+                    {{ five_animals["意思決定"]["data"]["emoji"] }}
+                </div>
+
+
+                <div class="animal-name">
+
+                    <h3>
+                        {{ five_animals["意思決定"]["animal"] }}
+                    </h3>
+
+                    <span>
+                        決断するときに出やすい性質
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="animal-description">
+
+                {{ five_animals["意思決定"]["data"]["analysis"] }}
+
+            </p>
+
+        </div>
+
+
+
+        <!-- 隠れ -->
+
+        <div class="animal-result">
+
+            <div class="animal-position">
+                🛡️ 隠れ
+            </div>
+
+
+            <div class="animal-main">
+
+                <div class="animal-emoji">
+                    {{ five_animals["隠れ"]["data"]["emoji"] }}
+                </div>
+
+
+                <div class="animal-name">
+
+                    <h3>
+                        {{ five_animals["隠れ"]["animal"] }}
+                    </h3>
+
+                    <span>
+                        ピンチのときに出やすい性質
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <p class="animal-description">
+
+                {{ five_animals["隠れ"]["data"]["analysis"] }}
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         Detailed Analysis
+    ========================== -->
+
+    <section class="card">
+
+        <div class="section-icon purple">
+            ✨
+        </div>
+
+
+        <h2>
+            あなたの詳しい分析
+        </h2>
+
+
+        <p class="section-description">
+
+            5つのアニマルから見えてくる<br>
+            あなたの個性を詳しく見てみましょう。
+
+        </p>
+
+
+
+        {% for position, item in five_animals.items() %}
+
+        <div class="analysis-box">
+
+
+            <h3>
+
+                {{ item["data"]["emoji"] }}
+
+                {{ position }}
+
+                ×
+
+                {{ item["animal"] }}
+
+            </h3>
+
+
+            <p>
+                {{ item["data"]["analysis"] }}
+            </p>
+
+
+            <div class="analysis-detail">
+
+                <div>
+
+                    <strong>
+                        💪 強み
+                    </strong>
+
+                    <p>
+                        {{ item["data"]["strength"] }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ⚠️ 注意点
+                    </strong>
+
+                    <p>
+                        {{ item["data"]["weakness"] }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        💕 恋愛
+                    </strong>
+
+                    <p>
+                        {{ item["data"]["love"] }}
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        💼 仕事
+                    </strong>
+
+                    <p>
+                        {{ item["data"]["work"] }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        {% endfor %}
+
+
+    </section>
+
+
+
+    <!-- =========================
+         Summary
+    ========================== -->
+
+    <section class="card summary-card">
+
+        <div class="section-icon pink">
+            💖
+        </div>
+
+
+        <h2>
+            総合分析
+        </h2>
+
+
+        <p class="summary-text">
+
+            {{ summary }}
+
+        </p>
+
+
+        <div class="summary-message">
+
+            <span>
+                🐾
+            </span>
+
+            <p>
+
+                5つのアニマルは、
+                あなたの一面だけではなく、
+                さまざまな角度から個性を見るためのもの。
+
+                <br><br>
+
+                「自分では気づかなかった自分」を
+                見つけるきっかけにしてみてください♡
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         Back Button
+    ========================== -->
+
+    <section class="result-actions">
+
+        <a href="/"
+           class="main-button">
+
+            🐾 もう一度診断する
+
+        </a>
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+    <p>
+        🐾 アニマル診断
+    </p>
+
+    <small>
+        あなたの個性を5つのアニマルから分析♡
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>

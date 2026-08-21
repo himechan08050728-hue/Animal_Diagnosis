@@ -1,0 +1,941 @@
+/* =========================================================
+   基本設定
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        "Hiragino Maru Gothic ProN",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fffaff 0%,
+            #ffffff 50%,
+            #fdf9ff 100%
+        );
+
+    color: #555;
+}
+
+
+/* =========================================================
+   Header
+========================================================= */
+
+.site-header {
+    background: rgba(255, 255, 255, 0.95);
+
+    border-bottom: 1px solid #f4e8f2;
+
+    padding: 16px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 10;
+
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    color: #e78db0;
+}
+
+.header-sub {
+    font-size: 12px;
+    color: #aaa;
+}
+
+
+/* =========================================================
+   Main
+========================================================= */
+
+.container {
+    width: min(94%, 760px);
+
+    margin: 0 auto;
+
+    padding: 30px 0 60px;
+}
+
+
+/* =========================================================
+   Hero
+========================================================= */
+
+.hero {
+    text-align: center;
+
+    padding: 35px 10px 30px;
+}
+
+.hero-emoji {
+    font-size: 70px;
+
+    animation:
+        float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.small-title {
+    margin: 12px 0 6px;
+
+    color: #d9a1bc;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 0;
+
+    color: #555;
+
+    font-size:
+        clamp(30px, 8vw, 48px);
+
+    line-height: 1.35;
+}
+
+.hero h1 span {
+    color: #ed91b5;
+}
+
+.hero-text {
+    margin-top: 18px;
+
+    line-height: 1.9;
+
+    color: #999;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   Card
+========================================================= */
+
+.card {
+    background: white;
+
+    border-radius: 30px;
+
+    padding: 30px 22px;
+
+    margin-top: 25px;
+
+    box-shadow:
+        0 12px 35px
+        rgba(220, 180, 210, 0.13);
+
+    border: 1px solid #f8edf5;
+}
+
+.section-icon {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 22px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    margin: 0 auto 12px;
+}
+
+.section-icon.pink {
+    background: #fff0f6;
+}
+
+.section-icon.purple {
+    background: #f3efff;
+}
+
+.card h2 {
+    text-align: center;
+
+    margin: 8px 0;
+
+    font-size: 24px;
+
+    color: #555;
+}
+
+.section-description {
+    text-align: center;
+
+    color: #999;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   Form
+========================================================= */
+
+.form-group {
+    margin-top: 28px;
+}
+
+.form-group > label {
+    display: block;
+
+    font-weight: bold;
+
+    color: #666;
+
+    margin-bottom: 10px;
+}
+
+input[type="date"],
+select {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 2px solid #f1e6ee;
+
+    border-radius: 15px;
+
+    background: #fff;
+
+    font-size: 16px;
+
+    color: #666;
+
+    outline: none;
+}
+
+input[type="date"]:focus,
+select:focus {
+    border-color: #efadc7;
+}
+
+small {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #aaa;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   Gender
+========================================================= */
+
+.choice-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 9px;
+}
+
+.choice {
+    cursor: pointer;
+}
+
+.choice input {
+    display: none;
+}
+
+.choice span {
+    display: block;
+
+    text-align: center;
+
+    padding: 13px 5px;
+
+    border: 2px solid #f2e9ef;
+
+    border-radius: 15px;
+
+    font-size: 13px;
+
+    background: white;
+
+    transition: 0.2s;
+}
+
+.choice input:checked + span {
+    border-color: #ed9fbe;
+
+    background: #fff0f6;
+
+    color: #df769f;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   5アニマル説明
+========================================================= */
+
+.five-animal-explanation {
+    margin-top: 30px;
+}
+
+.explanation-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 14px;
+
+    margin-bottom: 10px;
+
+    background: #fffafd;
+
+    border-radius: 16px;
+
+    border: 1px solid #f7edf3;
+}
+
+.explanation-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+
+    border-radius: 13px;
+
+    font-size: 20px;
+}
+
+.explanation-item strong {
+    color: #d987a7;
+
+    font-size: 14px;
+}
+
+.explanation-item p {
+    margin: 4px 0 0;
+
+    color: #999;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   Button
+========================================================= */
+
+.main-button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 28px;
+
+    padding: 17px 20px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f3a2bf,
+            #e986ae
+        );
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px
+        rgba(230, 135, 172, 0.25);
+
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    transform: translateY(-2px);
+}
+
+.purple-button {
+    background:
+        linear-gradient(
+            135deg,
+            #b9a6ec,
+            #9c87dd
+        );
+}
+
+
+/* =========================================================
+   Error
+========================================================= */
+
+.error-box {
+    background: #fff0f0;
+
+    color: #d87979;
+
+    border-radius: 15px;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   5アニマル結果
+========================================================= */
+
+.animal-result {
+    margin-top: 22px;
+
+    padding: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffafd,
+            #ffffff
+        );
+
+    border: 1px solid #f6eaf1;
+
+    border-radius: 22px;
+
+    transition: 0.2s;
+}
+
+.animal-result:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(220, 180, 210, 0.12);
+}
+
+.animal-position {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background: #fff0f6;
+
+    color: #dc83a5;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.animal-main {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 16px;
+}
+
+.animal-emoji {
+    width: 78px;
+    height: 78px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #fff;
+
+    border-radius: 24px;
+
+    font-size: 45px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(220, 180, 210, 0.12);
+}
+
+.animal-name h3 {
+    margin: 0;
+
+    color: #555;
+
+    font-size: 25px;
+}
+
+.animal-name span {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #aaa;
+
+    font-size: 12px;
+}
+
+.animal-description {
+    margin: 18px 0 0;
+
+    color: #777;
+
+    line-height: 1.9;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   詳細分析
+========================================================= */
+
+.analysis-box {
+    margin-top: 22px;
+
+    padding: 22px;
+
+    background: #fffafd;
+
+    border-radius: 20px;
+
+    border: 1px solid #f6eaf1;
+}
+
+.analysis-box h3 {
+    margin: 0 0 13px;
+
+    color: #d987a7;
+
+    font-size: 17px;
+}
+
+.analysis-box > p {
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+.analysis-detail {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.analysis-detail > div {
+    padding: 14px;
+
+    background: white;
+
+    border-radius: 14px;
+}
+
+.analysis-detail strong {
+    color: #888;
+
+    font-size: 12px;
+}
+
+.analysis-detail p {
+    margin: 7px 0 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   総合分析
+========================================================= */
+
+.summary-card {
+    background:
+        linear-gradient(
+            135deg,
+            #fffafd,
+            #fdf9ff
+        );
+}
+
+.summary-text {
+    margin-top: 22px;
+
+    padding: 20px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    color: #666;
+
+    font-size: 14px;
+
+    line-height: 2;
+}
+
+.summary-message {
+    display: flex;
+
+    gap: 13px;
+
+    align-items: flex-start;
+
+    margin-top: 18px;
+
+    padding: 18px;
+
+    background: #fff0f6;
+
+    border-radius: 18px;
+}
+
+.summary-message span {
+    font-size: 25px;
+}
+
+.summary-message p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   Result Action
+========================================================= */
+
+.result-actions {
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   相性診断
+========================================================= */
+
+.compatibility-score {
+    text-align: center;
+}
+
+.score {
+    margin-top: 20px;
+
+    color: #d986a8;
+
+    font-size: 65px;
+
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+.score span {
+    font-size: 25px;
+}
+
+.score-message {
+    margin-top: 20px;
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+.person-result {
+    text-align: center;
+}
+
+.person-title {
+    color: #d987a7;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.person-info {
+    color: #aaa;
+
+    font-size: 12px;
+}
+
+.compatibility-animal {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.big-animal {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0f6;
+
+    border-radius: 28px;
+
+    font-size: 50px;
+}
+
+.compatibility-animal span {
+    color: #aaa;
+
+    font-size: 12px;
+}
+
+.compatibility-animal h2 {
+    margin: 4px 0 0;
+
+    color: #555;
+}
+
+.mini-five {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 8px;
+
+    margin-top: 22px;
+}
+
+.mini-animal {
+    padding: 12px;
+
+    background: #fffafd;
+
+    border-radius: 14px;
+}
+
+.mini-animal span {
+    display: block;
+
+    color: #aaa;
+
+    font-size: 10px;
+}
+
+.mini-animal strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #666;
+
+    font-size: 12px;
+}
+
+.big-heart {
+    margin: 20px 0;
+
+    font-size: 42px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   Footer
+========================================================= */
+
+footer {
+    text-align: center;
+
+    padding: 30px 20px 45px;
+
+    color: #aaa;
+
+    background: #fff;
+}
+
+footer p {
+    color: #df91ae;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   Mobile
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .site-header {
+        padding: 13px 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-sub {
+        font-size: 10px;
+    }
+
+    .container {
+        width: 94%;
+
+        padding-top: 20px;
+    }
+
+    .hero {
+        padding-top: 25px;
+    }
+
+    .hero-emoji {
+        font-size: 58px;
+    }
+
+    .card {
+        padding: 24px 16px;
+
+        border-radius: 25px;
+    }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .choice span {
+        padding: 12px;
+    }
+
+    .animal-result {
+        padding: 17px;
+    }
+
+    .animal-main {
+        gap: 12px;
+    }
+
+    .animal-emoji {
+        width: 65px;
+        height: 65px;
+
+        font-size: 38px;
+    }
+
+    .animal-name h3 {
+        font-size: 21px;
+    }
+
+    .analysis-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-five {
+        grid-template-columns: 1fr;
+    }
+
+    .question {
+        padding: 16px;
+    }
+
+    .question label {
+        font-size: 12px;
+    }
+
+}
